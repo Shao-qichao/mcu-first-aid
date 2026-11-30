@@ -154,6 +154,7 @@ main{padding:16px 14px calc(86px + env(safe-area-inset-bottom));max-width:560px;
         <div class="gate-title">程序进芯片了吗？</div>
         <button class="opt" onclick="answer('timeout')">下载提示超时<small>STC-ISP 检测不到单片机</small></button>
         <button class="opt" onclick="answer('unchanged')">编译 0 错误，现象没变<small>Build ≠ Download</small></button>
+        <button class="opt" onclick="answer('brick')">板子完全没反应，像块砖<small>LED 不动 · 检测不到芯片</small></button>
         <button class="opt" onclick="answer('ok')">下载成功，现象在变<small>按现象继续归类</small></button>
       </div>
       <div id="recentBox" style="display:none">
@@ -175,10 +176,10 @@ main{padding:16px 14px calc(86px + env(safe-area-inset-bottom));max-width:560px;
   <div class="tab about" id="tab-about">
     <div class="card">
       <h2>这是什么</h2>
-      <p>单片机实验排错的急救工具：说个现象，给一张按可能性排序的排查单，每条附 30 秒内能做完的验证动作。覆盖蓝桥杯 CT107D（IAP15F2K61S2，1T）与经典 51（STC89C52，12T），15 条案例、8 类现象、下载烧录永远先查。</p>
+      <p>单片机实验排错的急救工具：说个现象，给一张按可能性排序的排查单，每条附 30 秒内能做完的验证动作。覆盖蓝桥杯 CT107D（IAP15F2K61S2，1T）与经典 51（STC89C52，12T）及自焊板，22 条案例、10 类现象、下载烧录永远先查。</p>
       <div class="kv">
-        <span class="k">案例</span><span class="v">15 条（C01–C15）</span>
-        <span class="k">现象分组</span><span class="v">8 组 + 第 1 关</span>
+        <span class="k">案例</span><span class="v">22 条（C01–C22）</span>
+        <span class="k">现象分组</span><span class="v">10 组 + 第 1 关</span>
         <span class="k">数据依据</span><span class="v">真实板测，持续修订</span>
       </div>
     </div>
@@ -204,7 +205,7 @@ main{padding:16px 14px calc(86px + env(safe-area-inset-bottom));max-width:560px;
     <div class="card">
       <h2>和技能包的关系</h2>
       <p>本 App 是固定规则的口袋版，任何手机即开即用；TeleAgent 技能包版（mcu-first-aid）由 AI 问诊，可贴代码、生成最小验证程序，能力更强——赛前用 App 快速定位，需要深挖再回技能包。</p>
-      <p style="font-family:var(--mono);font-size:12px;margin-top:10px">mcu-first-aid · 15 cases / 8 groups / 1 gate / 30s per check</p>
+      <p style="font-family:var(--mono);font-size:12px;margin-top:10px">mcu-first-aid · 22 cases / 10 groups / 1 gate / 30s per check</p>
     </div>
     <div class="card">
       <h2>出品</h2>
@@ -247,20 +248,29 @@ C11:{g:'comm',t:'串口收发乱码',sym:'串口助手收到的全是乱码',cau
 C12:{g:'power',t:'上电蜂鸣器就响',sym:'一上电蜂鸣器长鸣或继电器吸合',cause:'锁存器上电输出不定，程序开头没先关蜂鸣器/继电器通道（0xA0/Y5）',test:'main 首行加三行：切 0xA0 → P0=0x00 → 关通道，重新上电不响即坐实',fix:'CT107D 所有程序，初始化第一步先关蜂鸣器和继电器'},
 C13:{g:'sense',t:'DS18B20 恒 85℃/0',sym:'温度读数恒定不变：85.0、0.0 或全 FF',cause:'85℃ 是 DS18B20 上电默认值＝没启动转换或没等 750ms；恒 0/FF 多是 us 时序按 12T 写',test:'先只跑存在脉冲看应答；有应答却读 85 就是没等转换时间',fix:'us 延时按 1T 重新生成；流程"发转换→等 750ms→再读"'},
 C14:{g:'stab',t:'跑着跑着自己重启',sym:'跑几秒到几十秒复位重来，时好时坏',cause:'数组越界/指针未初始化踩内存，写坏返回地址就跳飞',test:'可疑数组加长 4 字节，症状变了或消失即越界实锤',fix:'逐个检查写循环边界条件；指针先赋初值'},
-C15:{g:'sense',t:'AT24C02 读写错',sym:'EEPROM 写完读回 FF 或旧数据，批量写后错乱',cause:'写周期约 5ms 没等／一次页写超 8 字节跨页／没查应答位',test:'改成"写 1 字节→等 5ms→读回"，单字节对、批量错即页写限制',fix:'读写之间留写周期；连续写按 8 字节一页分段；先确认应答'}
+C15:{g:'sense',t:'AT24C02 读写错',sym:'EEPROM 写完读回 FF 或旧数据，批量写后错乱',cause:'写周期约 5ms 没等／一次页写超 8 字节跨页／没查应答位',test:'改成"写 1 字节→等 5ms→读回"，单字节对、批量错即页写限制',fix:'读写之间留写周期；连续写按 8 字节一页分段；先确认应答'},
+C16:{g:'download',t:'CT107D 串口无输出',sym:'串口助手收不到任何数据；STC-ISP 下载检测也异常',cause:'J4 跳线档位不对：1-2 短接=UART；2-3 短接=PROG，跳歪串口链路断掉',test:'查 USB 口旁 J4 跳线帽在 1-2 档，再开串口助手试收发',fix:'跳回 1-2；超声波/红外模块无反应时同步查 J2'},
+C17:{g:'diy',t:'晶振不起振',sym:'板子像块砖：LED 不动、ISP 检测不到芯片',cause:'负载电容缺失或不匹配（正常 15-33pF）；两颗只焊一颗；晶振坏或虚焊',test:'测晶振两脚对地电压约 VCC 一半即起振；一脚 0V 或接近 VCC 就是没起振',fix:'补/换两颗 30pF 负载电容；不行换晶振'},
+C18:{g:'diy',t:'自焊板 P0 无上拉',sym:'开发板好好的，焊到洞洞板后 LED 常亮不闪',cause:'经典 51 P0 开漏无上拉，输不出高电平；自焊板没焊上拉排阻就露馅',test:'置 1 时测 P0 脚电压上不去（1V 以下晃）即坐实',fix:'P0 接 10kΩ 上拉排阻；读引脚前先写 1'},
+C19:{g:'buzz',t:'无源蜂鸣器不响',sym:'给蜂鸣器置 1（或 0），一点声没有',cause:'无源蜂鸣器要方波驱动（PWM），恒定电平不响；CT107D 板载就是无源',test:'用最短方波循环（IO 翻转＋微延时）直接驱动，响了就是驱动方式错',fix:'写按频率翻转 IO 的发声函数'},
+C20:{g:'timing',t:'定时器方式 1 未重装',sym:'定时器第一下准，之后周期漂移或不再进中断',cause:'方式 1 溢出后 TH/TL 变 0，必须在 ISR 里手动重装初值',test:'看 ISR 里有没有 TH0=…; TL0=…; 两行——没有就是它',fix:'ISR 首两行重装初值；或改用方式 2 自动重装'},
+C21:{g:'display',t:'数码管鬼影',sym:'显示"123456"，别的位上有很淡重影',cause:'切位选瞬间旧段码还在总线上，串到新一位点亮一瞬——消影缺失',test:'送新段码前先送全灭（0x00/0xFF），鬼影消失即坐实',fix:'四步：关段消影→切位选→送段码→控停留时间'},
+C22:{g:'timing',t:'流水灯越跑越快',sym:'闪烁节奏越来越快，最后像抽风',cause:'ISR 计数变量到阈值后没清零，条件永远成立/错乱',test:'查阈值分支里有没有 count=0 那一句',fix:'阈值分支加 count = 0; 所有状态变量用完要归位'}
 };
 var GROUPS=[
 {id:'power',name:'上电即异常',hint:'蜂鸣器响 · 继电器吸合',list:['C12']},
-{id:'display',name:'显示异常',hint:'数码管／LED 乱闪·乱码',list:['C03','C05']},
+{id:'display',name:'显示异常',hint:'数码管／LED 乱闪·乱码·鬼影',list:['C03','C05','C21']},
 {id:'key',name:'按键异常',hint:'无响应 · 串键 · 连触发',list:['C06','C08','C07']},
-{id:'timing',name:'时序异常',hint:'延时快慢 · 刷新 · 音调',list:['C04']},
+{id:'timing',name:'时序异常',hint:'快慢 · 定时失效 · 节奏漂移',list:['C04','C20','C22']},
 {id:'isr',name:'中断异常',hint:'不触发 · 变卡',list:['C09','C10']},
-{id:'comm',name:'通信乱码',hint:'串口',list:['C11']},
+{id:'comm',name:'通信异常',hint:'串口乱码 · 完全无输出',list:['C11','C16']},
+{id:'buzz',name:'蜂鸣器不响',hint:'置电平无反应',list:['C19']},
 {id:'sense',name:'读数异常',hint:'温度／存储',list:['C13','C15']},
-{id:'stab',name:'稳定性异常',hint:'自行重启 · 时好时坏',list:['C14']}
+{id:'stab',name:'稳定性异常',hint:'自行重启 · 时好时坏',list:['C14']},
+{id:'diy',name:'自焊板异常',hint:'洞洞板 · 面包板 · 砖机',list:['C17','C18']}
 ];
-var GFILTER=[{id:'all',name:'全部'},{id:'download',name:'下载烧录'},{id:'power',name:'上电'},{id:'display',name:'显示'},{id:'key',name:'按键'},{id:'timing',name:'时序'},{id:'isr',name:'中断'},{id:'comm',name:'通信'},{id:'sense',name:'读数'},{id:'stab',name:'稳定性'}];
-var GNAME={download:'下载烧录',power:'上电',display:'显示',key:'按键',timing:'时序',isr:'中断',comm:'通信',sense:'读数',stab:'稳定性'};
+var GFILTER=[{id:'all',name:'全部'},{id:'download',name:'下载烧录'},{id:'power',name:'上电'},{id:'display',name:'显示'},{id:'key',name:'按键'},{id:'timing',name:'时序'},{id:'isr',name:'中断'},{id:'comm',name:'通信'},{id:'buzz',name:'蜂鸣器'},{id:'sense',name:'读数'},{id:'stab',name:'稳定性'},{id:'diy',name:'自焊板'}];
+var GNAME={download:'下载烧录',power:'上电',display:'显示',key:'按键',timing:'时序',isr:'中断',comm:'通信',buzz:'蜂鸣器',sense:'读数',stab:'稳定性',diy:'自焊板'};
 
 /* ===== Tab 切换 ===== */
 function switchTab(t){
@@ -283,8 +293,9 @@ function showHome(){
   renderRecent();
 }
 function answer(k){
-  if(k==='timeout')sheet('下载失败，STC-ISP 提示超时',['C01'],1);
+  if(k==='timeout')sheet('下载失败，STC-ISP 提示超时',['C01','C16'],1);
   else if(k==='unchanged')sheet('编译 0 错误，板上现象没变',['C02'],1);
+  else if(k==='brick')sheet('板子完全没反应，像块砖',['C17','C01'],1);
   else groups();
 }
 function groups(){
@@ -415,7 +426,7 @@ function reopen(i){
 var CURF='all';
 function renderChips(){
   document.getElementById('libChips').innerHTML=GFILTER.map(function(f){
-    var n=f.id==='all'?15:Object.keys(CASES).filter(function(k){return CASES[k].g===f.id}).length;
+    var n=f.id==='all'?22:Object.keys(CASES).filter(function(k){return CASES[k].g===f.id}).length;
     return '<button class="chip'+(f.id===CURF?' on':'')+'" onclick="CURF=\''+f.id+'\';renderChips();renderCases()">'+f.name+' '+n+'</button>';
   }).join('');
 }
@@ -424,7 +435,8 @@ function renderCases(){
   var h='',shown=0;
   for(var k in CASES){
     var c=CASES[k];
-    if(CURF!=='all'&&c.g!==CURF)continue;
+    /* 有搜索词时全局搜，忽略分组筛选；无搜索词时按分组过滤 */
+    if(!kw&&CURF!=='all'&&c.g!==CURF)continue;
     if(kw){
       var blob=(k+c.t+c.sym+c.cause+c.test+c.fix+GNAME[c.g]).toLowerCase();
       if(blob.indexOf(kw)<0)continue;
