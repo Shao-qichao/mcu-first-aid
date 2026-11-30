@@ -1,4 +1,4 @@
-var CACHE = 'mcu-first-aid-v2';
+var CACHE = 'mcu-first-aid-v3';
 var ASSETS = [
   './',
   './index.html',

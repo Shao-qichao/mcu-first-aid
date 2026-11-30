@@ -89,16 +89,28 @@ main{padding:16px 14px calc(86px + env(safe-area-inset-bottom));max-width:560px;
 .rbtn small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted)}
 
 /* ===== 案例库 ===== */
-.search{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;font-size:14.5px;font-family:inherit;background:var(--card);color:var(--text);margin-bottom:12px}
+.searchwrap{position:relative;margin-bottom:12px}
+.search{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 38px 11px 14px;font-size:14.5px;font-family:inherit;background:var(--card);color:var(--text);margin-bottom:0}
 .search::placeholder{color:var(--muted)}
+.clearbtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border:none;border-radius:50%;background:#E2E9F2;color:var(--muted);font-size:15px;line-height:1;display:none;align-items:center;justify-content:center;padding:0}
+.clearbtn.show{display:flex}
+.chips-wrap{position:relative}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+.fadeL,.fadeR{position:absolute;top:0;bottom:10px;width:26px;pointer-events:none;z-index:2}
+.fadeL{left:0;background:linear-gradient(90deg,var(--paper),transparent)}
+.fadeR{right:0;background:linear-gradient(270deg,var(--paper),transparent)}
 .chip{flex-shrink:0;font-size:13px;padding:6px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.status{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin:0 0 10px;min-height:18px;flex-wrap:wrap}
+.status .cnt{color:var(--ink);font-weight:700}
+.status .clrf{margin-left:auto;background:none;border:none;color:var(--blue);font-size:12.5px;text-decoration:underline;padding:2px 4px}
 .case{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
-.case .headc{display:flex;align-items:center;gap:9px;padding:13px 14px;width:100%;background:none;border:none;text-align:left}
+.case .headc{display:flex;align-items:center;gap:9px;padding:12px 14px 11px;width:100%;background:none;border:none;text-align:left}
 .case .cid{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:5px;padding:2px 8px;flex-shrink:0}
-.case .ct{font-size:15px;font-weight:700;color:var(--ink);flex:1}
+.case .tw{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.case .ct{font-size:15px;font-weight:700;color:var(--ink)}
+.case .sum{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .case .cr{color:var(--muted);font-size:12px;flex-shrink:0;transition:transform .2s}
 .case.open .cr{transform:rotate(90deg)}
 .case .bodyc{display:none;padding:0 14px 13px;border-top:1px dashed var(--line)}
@@ -108,7 +120,8 @@ main{padding:16px 14px calc(86px + env(safe-area-inset-bottom));max-width:560px;
 .case .bodyc .r.v b{color:var(--amber)}
 .case .bodyc .r.f{background:#F2FAF3;border-radius:7px;padding:7px 10px}
 .case .bodyc .r.f b{color:#2E7D32}
-.empty{color:var(--muted);font-size:13.5px;text-align:center;padding:26px 0}
+.empty{color:var(--muted);font-size:13.5px;text-align:center;padding:26px 0;line-height:2}
+.empty .clrf2{margin-top:8px;background:none;border:1px solid var(--line);border-radius:18px;color:var(--blue);font-size:13px;padding:7px 18px}
 
 /* ===== 关于 ===== */
 .about h2{font-size:17px;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:8px}
@@ -167,8 +180,15 @@ main{padding:16px 14px calc(86px + env(safe-area-inset-bottom));max-width:560px;
 
   <!-- ===== 案例库 ===== -->
   <div class="tab" id="tab-lib">
-    <input class="search" id="searchBox" placeholder="搜现象 / 根因关键词，如：乱码、超时" oninput="renderCases()">
-    <div class="chips" id="libChips"></div>
+    <div class="searchwrap">
+      <input class="search" id="searchBox" placeholder="搜现象 / 根因关键词，如：乱码、超时" oninput="renderCases()">
+      <button class="clearbtn" id="clearBtn" onclick="clearSearch()" aria-label="清空搜索">×</button>
+    </div>
+    <div class="chips-wrap">
+      <div class="chips" id="libChips"></div>
+      <i class="fadeL"></i><i class="fadeR"></i>
+    </div>
+    <div class="status" id="libStatus"></div>
     <div id="caseList"></div>
   </div>
 
@@ -431,7 +451,8 @@ function renderChips(){
   }).join('');
 }
 function renderCases(){
-  var kw=(document.getElementById('searchBox').value||'').trim().toLowerCase();
+  var raw=document.getElementById('searchBox').value;
+  var kw=raw.trim().toLowerCase();
   var h='',shown=0;
   for(var k in CASES){
     var c=CASES[k];
@@ -443,7 +464,7 @@ function renderCases(){
     }
     shown++;
     h+='<div class="case" id="cs'+k+'"><button class="headc" onclick="document.getElementById(\'cs'+k+'\').classList.toggle(\'open\')">'
-      +'<span class="cid">'+k+'</span><span class="ct">'+c.t+'</span><span class="cr">›</span></button>'
+      +'<span class="cid">'+k+'</span><span class="tw"><span class="ct">'+c.t+'</span><span class="sum">'+c.sym+'</span></span><span class="cr">›</span></button>'
       +'<div class="bodyc">'
       +'<div class="r"><b>现象</b>'+c.sym+'</div>'
       +'<div class="r"><b>根因</b>'+c.cause+'</div>'
@@ -451,7 +472,26 @@ function renderCases(){
       +'<div class="r f"><b>修复</b>'+c.fix+'</div>'
       +'</div></div>';
   }
-  document.getElementById('caseList').innerHTML=h||'<div class="empty">没有匹配的案例，换个关键词试试</div>';
+  document.getElementById('caseList').innerHTML=h||('<div class="empty">没找到匹配的案例<br>换个词试试（乱码 / 超时 / 不亮 / 鬼影）<br><button class="clrf2" onclick="clearAll()">清除搜索与筛选</button></div>');
+  renderStatus(shown,raw.trim());
+  document.getElementById('clearBtn').classList.toggle('show',raw.length>0);
+}
+function renderStatus(n,raw){
+  var f=CURF!=='all'?GNAME[CURF]:'';
+  var h='<span class="cnt">共 '+n+' 条</span>';
+  if(f)h+='<span>筛选：'+f+'</span>';
+  if(raw)h+='<span>搜：'+raw+'</span>';
+  if(f||raw)h+='<button class="clrf" onclick="clearAll()">清除</button>';
+  document.getElementById('libStatus').innerHTML=h;
+}
+function clearSearch(){
+  document.getElementById('searchBox').value='';
+  renderCases();
+}
+function clearAll(){
+  document.getElementById('searchBox').value='';
+  CURF='all';
+  renderChips();renderCases();
 }
 
 /* ===== 启动 ===== */
