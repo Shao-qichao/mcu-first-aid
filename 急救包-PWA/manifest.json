@@ -1,0 +1,17 @@
+{
+  "name": "单片机实验急救包",
+  "short_name": "急救包",
+  "description": "单片机实验排错口袋工具：说现象，给按可能性排序的排查单，每条附 30 秒验证动作。覆盖 CT107D 与经典 51。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F2238",
+  "theme_color": "#17406B",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,177 @@
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1800" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+    <mxCell id="2" value="单片机实验卡住了&lt;br&gt;先程序，后外设 · 每步 30 秒" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#1F6FB2;strokeColor=#1F6FB2;fontColor=#ffffff;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="485" width="240" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="3" value="程序进芯片了吗？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#1F6FB2;strokeColor=#1F6FB2;fontColor=#ffffff;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="340" y="485" width="200" height="90" as="geometry" />
+    </mxCell>
+    <mxCell id="4" value="下载失败·提示超时" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="600" y="52" width="220" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="5" value="编译 0 错误·现象没变" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="600" y="164" width="220" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="6" value="下载成功·按现象归类" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="600" y="948" width="220" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="7" value="图例：蓝＝排查流程　橙＝现象分组　绿＝案例节点（C 编号对应《案例库》15 条）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;fontSize=12;align=left;spacingLeft=10;" vertex="1" parent="1">
+      <mxGeometry x="40" y="40" width="420" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="8" value="" style="fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="1700" width="350" height="280" as="geometry" />
+    </mxCell>
+    <mxCell id="10" value="上电即异常&lt;br&gt;（蜂鸣器／继电器）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="276" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="11" value="显示异常&lt;br&gt;（数码管／LED）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="444" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="12" value="按键异常&lt;br&gt;（独立／矩阵）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="724" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="13" value="时序异常&lt;br&gt;（速度／延时）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="948" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="14" value="中断异常&lt;br&gt;（不进／变卡）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="1116" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="15" value="通信乱码&lt;br&gt;（串口）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="1284" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="16" value="读数异常&lt;br&gt;（温度／存储）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="1452" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="17" value="稳定性异常&lt;br&gt;（自行重启）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="900" y="1620" width="210" height="60" as="geometry" />
+    </mxCell>
+    <mxCell id="20" value="&lt;b&gt;C01｜STC-ISP 下载超时&lt;/b&gt;&lt;br&gt;根因：没冷启动／串口被占／型号选错&lt;br&gt;验证：关串口工具→点下载→断电重上电" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="40" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="21" value="&lt;b&gt;C02｜只编译没下载&lt;/b&gt;&lt;br&gt;根因：Build≠Download，程序没进芯片&lt;br&gt;验证：盯 ISP 进度条走到 OK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="152" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="22" value="&lt;b&gt;C12｜上电蜂鸣器就响&lt;/b&gt;&lt;br&gt;根因：锁存器初始态没关（Y5 通道）&lt;br&gt;验证：main 首行切 0xA0 送 0 再关通道" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="264" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="23" value="&lt;b&gt;C03｜LED 与数码管互扰&lt;/b&gt;&lt;br&gt;根因：P0 复用，写完没关通道数据漏&lt;br&gt;验证：三步模板只点 L1，看互扰是否消失" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="376" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="24" value="&lt;b&gt;C05｜数码管乱码缺笔画&lt;/b&gt;&lt;br&gt;根因：共阴段码表抄错／位选值错&lt;br&gt;验证：静态显示「8」（0xFF）看是否全亮" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="488" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="25" value="&lt;b&gt;C06｜按键全没反应&lt;/b&gt;&lt;br&gt;根因：跳线帽（独立／矩阵）与程序不符&lt;br&gt;验证：换跳线位置再按一次" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="600" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="26" value="&lt;b&gt;C07｜矩阵键盘串键&lt;/b&gt;&lt;br&gt;根因：行列方向写反／扫描漏行&lt;br&gt;验证：单键打出行列值，对键值表" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="712" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="27" value="&lt;b&gt;C08｜按一下触发多次&lt;/b&gt;&lt;br&gt;根因：10ms 抖动没消&lt;br&gt;验证：延时 10ms 二次确认，连发消失" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="824" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="28" value="&lt;b&gt;C04｜延时快约 12 倍&lt;/b&gt;&lt;br&gt;根因：1T 板照抄 12T 定时初值&lt;br&gt;验证：公式找 ÷12；STC-ISP 勾 1T 生成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="936" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="29" value="&lt;b&gt;C09｜中断死活不进&lt;/b&gt;&lt;br&gt;根因：EA／分开关／触发源／方式缺一关&lt;br&gt;验证：ISR 首行翻转 LED，不翻就查四关" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="1048" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="30" value="&lt;b&gt;C10｜程序变卡按键失灵&lt;/b&gt;&lt;br&gt;根因：ISR 干重活；RI/TI 没手动清&lt;br&gt;验证：ISR 只留标志位，卡顿即消失" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="1160" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="31" value="&lt;b&gt;C11｜串口收发乱码&lt;/b&gt;&lt;br&gt;根因：11.0592M 板按 12M 算波特率&lt;br&gt;验证：ISP 计算器填 11.0592M 比对初值" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="1272" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="32" value="&lt;b&gt;C13｜DS18B20 恒 85℃/0&lt;/b&gt;&lt;br&gt;根因：85＝没启动转换；时序按 12T 写&lt;br&gt;验证：先查存在脉冲；转换等 750ms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="1384" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="33" value="&lt;b&gt;C15｜AT24C02 读写错&lt;/b&gt;&lt;br&gt;根因：写周期 5ms 没等／页写超 8 字节&lt;br&gt;验证：写 1 字节→等 5ms→读回对比" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="1496" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="34" value="&lt;b&gt;C14｜跑着跑着自己重启&lt;/b&gt;&lt;br&gt;根因：数组越界／指针没初始化踩内存&lt;br&gt;验证：数组加长 4 字节，症状变即实锤" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;align=left;verticalAlign=top;spacingTop=6;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="1608" width="350" height="84" as="geometry" />
+    </mxCell>
+    <mxCell id="40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="2" target="3">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="41" value="超时" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="4">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="42" value="现象没变" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="5">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="43" value="下载成功" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="6">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="4" target="20">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="5" target="21">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="10">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="11">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="12">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="13">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="14">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="15">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="16">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="6" target="17">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="10" target="22">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="55" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="11" target="23">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="11" target="24">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="12" target="25">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="12" target="26">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="12" target="27">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="13" target="28">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="14" target="29">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="14" target="30">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="15" target="31">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="16" target="32">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="65" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="16" target="33">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="17" target="34">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+  </root>
+</mxGraphModel>
